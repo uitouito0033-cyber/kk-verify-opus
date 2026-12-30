@@ -1,0 +1,51 @@
+name: dev-eval
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "Comma-separated dev task ids (blank = all 29)"
+        default: "data-center-site-model,lv-cable-sizing"
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: entry }
+      - name: Clone PLE kit
+        run: git clone --depth 1 https://github.com/google-research/ple.git ple-kit
+      - name: Install uv and Harbor
+        run: |
+          pip install uv
+          uv tool install harbor==0.20.0 --with websockets
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Local-model variant (Gemini) for dev artifacts
+        run: |
+          cp -r entry entry-local
+          sed -i 's|model_api:.*|model_api: gemini/gemini-3.1-pro-preview|' entry-local/submission.yaml
+          rm -rf entry-local/.github entry-local/artifacts
+      - name: kit check
+        working-directory: ple-kit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: uv run python -m kit check ../entry-local || true
+      - name: Run dev tasks
+        working-directory: ple-kit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.tasks }}" ]; then
+            uv run python eval/run.py ../entry-local --tasks "${{ inputs.tasks }}"
+          else
+            uv run python eval/run.py ../entry-local
+          fi
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-artifacts
+          path: |
+            entry-local/artifacts
+            ple-kit/runs
+          if-no-files-found: ignore
