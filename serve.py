@@ -174,7 +174,7 @@ MCP_TOOLS = [
     tool(
         "mcp_call",
         "Call a task MCP tool by the exact name mcp_find returned, with arguments as a JSON object string.",
-        name="string",
+        tool_name="string",
         arguments_json="string",
     ),
 ]
@@ -334,7 +334,7 @@ async def run_tool(session, fn):
       ))
     if name == "mcp_call":
       registry = getattr(session, "mcp_registry", {})
-      entry = registry.get(str(args.get("name", "")))
+      entry = registry.get(str(args.get("tool_name") or args.get("name", "")))
       if entry is None:
         return "error: unknown MCP tool; call mcp_find first"
       server, t = entry
