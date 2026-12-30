@@ -22,7 +22,7 @@ jobs:
       - name: Local-model variant (Gemini) for dev artifacts
         run: |
           cp -r entry entry-local
-          sed -i 's|model_api:.*|model_api: gemini/gemini-3.1-pro-preview|' entry-local/submission.yaml
+          sed -i 's|model_api:.*|model_api: gemini/gemini-3.5-flash-lite|' entry-local/submission.yaml
           rm -rf entry-local/.github entry-local/artifacts
       - name: kit check
         working-directory: ple-kit
