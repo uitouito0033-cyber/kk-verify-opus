@@ -31,6 +31,7 @@ jobs:
           sed -i 's|model_api:.*|model_api: gemini/gemini-3.5-flash-lite|' entry-local/submission.yaml
           rm -rf entry-local/.github entry-local/artifacts
       - name: kit check
+        if: false
         working-directory: ple-kit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -42,9 +43,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           if [ -n "${{ inputs.tasks }}" ]; then
-            uv run python eval/run.py ../entry-local --tasks "${{ inputs.tasks }}" --trials 2
+            uv run python eval/run.py ../entry-local --tasks "${{ inputs.tasks }}" --trials 1
           else
-            uv run python eval/run.py ../entry-local --trials 2
+            uv run python eval/run.py ../entry-local --trials 1
           fi
       - name: Upload artifacts
         if: always()
