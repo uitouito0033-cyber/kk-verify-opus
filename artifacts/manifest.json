@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-31T14:31:09Z",
+  "created": "2026-12-31T16:49:07Z",
   "harness": {
     "name": "kk-verify-opus",
     "model_api": "gemini/gemini-3.5-flash-lite",
@@ -16,20 +16,18 @@
       "submission.yaml": "100644 6b44b2f75f3e8d2d87d289d17483298152bad42a",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "1081fcea84ebdca38ac13010627d48fdbd68d4d7",
+    "commit": "ddacbaff32d54cfd81b9b45f815443e792457a83",
     "dirty": true
   },
   "tasks": {
-    "engineers-estimate-check": {
-      "run": "kk-verify-opus-20261231-134415",
-      "trial": "engineers-estimate-check__3T5Pg8Q",
+    "footing-settlement-verification": {
+      "run": "kk-verify-opus-20261231-160925",
+      "trial": "footing-settlement-verification__R3UN3i7",
       "ended": "harness: NonZeroAgentExitCodeError",
       "reward": 0.0,
       "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "files": {
-        "app/tools/.apps_data/.coordinator/config/config.json": "f7b7354d29a0cf2c3ed1d97a7e92fc3782b2c6eb"
-      },
+      "files": {},
       "final_message": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
       "deleted": [],
       "skipped": []
