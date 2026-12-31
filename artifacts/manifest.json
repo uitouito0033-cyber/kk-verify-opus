@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-31T07:13:09Z",
+  "created": "2026-12-31T11:19:54Z",
   "harness": {
     "name": "kk-verify-opus",
     "model_api": "gemini/gemini-3.5-flash-lite",
@@ -16,21 +16,76 @@
       "submission.yaml": "100644 6b44b2f75f3e8d2d87d289d17483298152bad42a",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "2a0f8dcf1c35ac57b397eadfac3be43d1ad16e0e",
+    "commit": "35c0900c08724c25238d9e0e5b4a8c842bf2759e",
     "dirty": true
   },
   "tasks": {
-    "data-center-site-model": {
-      "run": "kk-verify-opus-20261231-045256",
-      "trial": "data-center-site-model__CBdwyLF",
+    "data-hall-mep-routing": {
+      "run": "kk-verify-opus-20261231-092820",
+      "trial": "data-hall-mep-routing__tejgCV8",
       "ended": "ok",
       "reward": 0.0,
       "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
-        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "d7c7da32976af5003317baeaa28241787221c63f"
+        "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "17cb3a10b424b1e14546eb779e718e0d4659449c"
       },
-      "final_message": "fc8d2403e1e6c9744e9e6e9f9447f575877d26e1",
+      "final_message": "1ddddc02893353cf174684f4063a4a0537d385b0",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing-offset": {
+      "run": "kk-verify-opus-20261231-092820",
+      "trial": "data-hall-mep-routing-offset__2Lxt4kF",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "e502fcd4eaf66ee57b8ca02118ac8bba36346036"
+      },
+      "final_message": "e28d2695be4b29b776c396baca3ac707bb2ab149",
+      "deleted": [],
+      "skipped": []
+    },
+    "eor-review-corrections": {
+      "run": "kk-verify-opus-20261231-092820",
+      "trial": "eor-review-corrections__aDpAutD",
+      "ended": "harness: NonZeroAgentExitCodeError; graded again from its deliverables",
+      "reward": 0.100784,
+      "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/dc_structural__eor_revision__blind/output/submission.zip": "2377a7c13fd2d92264fe033b2f6a3205e3f5ed49"
+      },
+      "final_message": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "deleted": [],
+      "skipped": []
+    },
+    "fire-test-validation-memo": {
+      "run": "kk-verify-opus-20261231-092820",
+      "trial": "fire-test-validation-memo__4sTh4aa",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/make_memo.py": "67fb35534e17d5ca0d7332f3ce8b3d17ee4621ab",
+        "app/files/output/CFDME-2025-041_validation_memo.docx": "737a18491d859055d2fcd892e9a45c9e1c2ab705"
+      },
+      "final_message": "c2cfa3612fd68d073d9b1567ea637d3b555fc63e",
+      "deleted": [],
+      "skipped": []
+    },
+    "foundation-strategy": {
+      "run": "kk-verify-opus-20261231-092820",
+      "trial": "foundation-strategy__9cvV4B9",
+      "ended": "harness: NonZeroAgentExitCodeError",
+      "reward": 0.0,
+      "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {},
+      "final_message": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
       "deleted": [],
       "skipped": []
     }
