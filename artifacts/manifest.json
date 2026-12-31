@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-31T07:13:09Z",
+  "harness": {
+    "name": "kk-verify-opus",
+    "model_api": "gemini/gemini-3.5-flash-lite",
+    "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+    "files": {
+      ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "README.md": "100644 18d78f835dffe4a50e293b4d372d11f28f2002b5",
+      "harness.py": "100644 2cd9172b6ae5243eb35f371a7ca6467c357765bc",
+      "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
+      "serve.py": "100644 87a64e7cca740768e8fdf7587d210160ef8c9a77",
+      "submission.yaml": "100644 6b44b2f75f3e8d2d87d289d17483298152bad42a",
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
+    },
+    "commit": "2a0f8dcf1c35ac57b397eadfac3be43d1ad16e0e",
+    "dirty": true
+  },
+  "tasks": {
+    "data-center-site-model": {
+      "run": "kk-verify-opus-20261231-045256",
+      "trial": "data-center-site-model__CBdwyLF",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "5304744f6528d33214cca83e6352fa958b61512c099787de2055d06a9099f60c",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "d7c7da32976af5003317baeaa28241787221c63f"
+      },
+      "final_message": "fc8d2403e1e6c9744e9e6e9f9447f575877d26e1",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
