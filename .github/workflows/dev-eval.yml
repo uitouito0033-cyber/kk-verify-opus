@@ -15,7 +15,8 @@ jobs:
         with: { path: entry }
       - name: Free disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost /opt/az
+          sudo docker image prune -af || true
           df -h /
       - name: Clone PLE kit
         run: git clone --depth 1 https://github.com/google-research/ple.git ple-kit
