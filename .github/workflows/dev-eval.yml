@@ -7,6 +7,7 @@ on:
         default: "data-center-site-model,lv-cable-sizing"
 jobs:
   eval:
+    permissions: { contents: write }
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -22,7 +23,7 @@ jobs:
       - name: Local-model variant (Gemini) for dev artifacts
         run: |
           cp -r entry entry-local
-          sed -i 's|model_api:.*|model_api: gemini/gemini-3.5-flash|' entry-local/submission.yaml
+          sed -i 's|model_api:.*|model_api: gemini/gemini-3.5-flash-lite|' entry-local/submission.yaml
           rm -rf entry-local/.github entry-local/artifacts
       - name: kit check
         working-directory: ple-kit
@@ -49,3 +50,14 @@ jobs:
             entry-local/artifacts
             ple-kit/runs
           if-no-files-found: ignore
+      - name: Commit artifacts back
+        if: always()
+        run: |
+          rm -rf entry/artifacts
+          cp -r entry-local/artifacts entry/artifacts || exit 0
+          cd entry
+          git config user.name "kk-verify-opus-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add artifacts
+          git commit -m "Add dev artifacts (gemini-3.5-flash-lite)" || exit 0
+          git push
