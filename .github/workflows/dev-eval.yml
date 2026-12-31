@@ -4,7 +4,7 @@ on:
     inputs:
       tasks:
         description: "Comma-separated dev task ids (blank = all 29)"
-        default: "data-center-site-model,lv-cable-sizing"
+        default: ""
 jobs:
   eval:
     permissions: { contents: write }
